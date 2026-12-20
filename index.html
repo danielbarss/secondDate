@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>דייט ליום האהבה</title>
+  <title>דייט שני</title>
 
   <style>
     :root{
@@ -42,7 +42,7 @@
 
     .heart{
       position:absolute;
-      opacity:.95;
+      opacity:.85;
       user-select:none;
       will-change: transform, opacity;
       filter: drop-shadow(0 6px 10px rgba(0,0,0,.22));
@@ -130,8 +130,7 @@
       padding: 0;
     }
     body.only-yes h1,
-    body.only-yes .btns-wrap,
-    body.only-yes .result{
+    body.only-yes .btns-wrap{
       display:none;
     }
     body.only-yes #yesBtn{
@@ -142,6 +141,15 @@
       z-index: 9999;
       box-shadow: 0 30px 80px rgba(255,77,141,.45);
       filter: brightness(1.08);
+    }
+    body.only-yes .result{
+      position: fixed;
+      left: 50%;
+      bottom: 12vh;
+      transform: translateX(-50%);
+      width: 90vw;
+      z-index: 10000;
+      font-size: 22px;
     }
 
     /* Reduced motion: עדיין רואים לבבות */
@@ -158,10 +166,10 @@
   <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
 
   <div class="card">
-    <h1>נעמה בלומר, האם תהיי הדייט שלי ליום האהבה?</h1>
+    <h1>יובל, רוצה לצאת איתי לדייט שני?</h1>
 
     <div>
-      <button class="btn" id="yesBtn">כן 💖</button>
+      <button class="btn" id="yesBtn">כן ❤️</button>
     </div>
 
     <div class="btns-wrap" id="arena">
@@ -173,39 +181,38 @@
 
   <script>
     const heartsLayer = document.getElementById("heartsLayer");
-    const heartChars = ["💗","💖","💘","💝","💞","💓","❤️","🩷"];
+    const heartChars = ["❤️"];
 
     function rand(min, max){ return Math.random() * (max - min) + min; }
 
-    // לבבות בכל המסך (לא פס למעלה)
+    // לבבות בכל המסך (כמות עדינה)
     function spawnBackgroundHeart(){
       const el = document.createElement("div");
       el.className = "heart";
-      el.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+      el.textContent = heartChars[0];
 
       el.style.left = rand(0, 100) + "vw";
       el.style.top  = rand(0, 100) + "vh";
 
-      const size = rand(14, 34);
+      const size = rand(14, 28);
       el.style.fontSize = size + "px";
       el.style.setProperty("--s", (size / 22).toFixed(2));
-      el.style.setProperty("--dx", rand(-18, 18) + "px");
-      el.style.setProperty("--dy", rand(-18, 18) + "px");
-      el.style.setProperty("--r",  rand(-10, 10) + "deg");
-      el.style.animationDuration = rand(2.8, 5.2) + "s";
-      el.style.opacity = rand(0.65, 0.98).toFixed(2);
+      el.style.setProperty("--dx", rand(-14, 14) + "px");
+      el.style.setProperty("--dy", rand(-14, 14) + "px");
+      el.style.setProperty("--r",  rand(-8, 8) + "deg");
+      el.style.animationDuration = rand(3.2, 5.5) + "s";
+      el.style.opacity = rand(0.55, 0.85).toFixed(2);
 
       heartsLayer.appendChild(el);
 
-      // רענון קל: מחליפים לבבות מדי פעם כדי שהמסך "יחיה"
-      const life = rand(12000, 22000);
+      const life = rand(12000, 20000);
       setTimeout(() => el.remove(), life);
     }
 
-    for(let i=0;i<70;i++){
-      setTimeout(spawnBackgroundHeart, i * 40);
+    for(let i=0; i<20; i++){
+      setTimeout(spawnBackgroundHeart, i * 100);
     }
-    setInterval(spawnBackgroundHeart, 220);
+    setInterval(spawnBackgroundHeart, 900);
 
     const yesBtn = document.getElementById("yesBtn");
     const noBtn  = document.getElementById("noBtn");
@@ -258,10 +265,9 @@
 
     yesBtn.addEventListener("click", ()=>{
       if(document.body.classList.contains("only-yes")){
-        // להשאיר מצב "רק כן" גם אחרי לחיצה
         setOnlyYesMode();
       }
-      result.textContent = "ישששש שמנמנה שלי ידעתי שתגידי כן, מחכה לך לדייט רק אני ואת❤️";
+      result.textContent = "ישששש! ידעתי שתגידי כן, מחכה כבר לדייט השני שלנו ❤️";
       yesBtn.style.boxShadow = "0 18px 55px rgba(255,77,141,.45)";
       yesBtn.style.filter = "brightness(1.08)";
     });
